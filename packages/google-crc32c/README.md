@@ -20,6 +20,7 @@ Wheels are published for the following platforms / architectures:
 
 - `manylinux2010` platform, `x86_64` and `1686` architectures
 - `manylinux2014` platform, `aarch64` architecture
+- `manylinux_2_39` platform, `riscv64` architecture
 
 ### Unsupported Platforms
 

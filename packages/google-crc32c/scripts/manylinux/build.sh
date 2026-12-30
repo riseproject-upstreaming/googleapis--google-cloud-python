@@ -36,7 +36,7 @@ docker run \
     quay.io/pypa/manylinux2014_x86_64 \
     /var/code/python-crc32c/scripts/manylinux/build_on_centos.sh
 
-docker run --rm --privileged hypriot/qemu-register
+docker run --rm --privileged tonistiigi/binfmt --install arm64,riscv64
 docker pull quay.io/pypa/manylinux2014_aarch64
 docker run \
     --rm \
@@ -45,6 +45,16 @@ docker run \
     --env BUILD_PYTHON=${BUILD_PYTHON} \
     --env CRC32C_PURE_PYTHON=0 \
     quay.io/pypa/manylinux2014_aarch64 \
+    /var/code/python-crc32c/scripts/manylinux/build_on_centos.sh
+
+docker pull quay.io/pypa/manylinux_2_39_riscv64
+docker run \
+    --rm \
+    --interactive \
+    --volume "${REPO_ROOT}:/var/code/python-crc32c/" \
+    --env BUILD_PYTHON="${BUILD_PYTHON}" \
+    --env CRC32C_PURE_PYTHON=0 \
+    quay.io/pypa/manylinux_2_39_riscv64 \
     /var/code/python-crc32c/scripts/manylinux/build_on_centos.sh
 
 docker run \
