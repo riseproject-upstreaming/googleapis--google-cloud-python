@@ -20,7 +20,11 @@ echo "BUILD_PYTHON: ${BUILD_PYTHON}"
 REPO_ROOT=/var/code/python-crc32c/
 
 # Install `openssl-devel` so that `cmake` can be built.
-yum install -y openssl-devel
+if command -v dnf >/dev/null 2>&1; then
+    dnf install -y openssl-devel
+else
+    yum install -y openssl-devel
+fi
 
 # Upgrade `pip` before using it.
 ${MAIN_PYTHON_BIN}/python -m pip install --upgrade pip
@@ -35,7 +39,7 @@ cd ${REPO_ROOT}/google_crc32c/
 rm -rf build
 mkdir build
 cd build/
-cmake \
+"${MAIN_PYTHON_BIN}/cmake" \
     -DCMAKE_BUILD_TYPE=Release \
     -DCRC32C_BUILD_TESTS=no \
     -DCRC32C_BUILD_BENCHMARKS=no \

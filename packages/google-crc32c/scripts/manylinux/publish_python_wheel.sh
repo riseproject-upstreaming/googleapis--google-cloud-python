@@ -46,7 +46,7 @@ fi
 for VER in ${VERSIONS_TO_CHECK}; do
     SHORT=$(echo "$VER" | cut -d. -f1,2)
     ABI="cp${SHORT//.}-cp${SHORT//.}"
-    for ARCH in x86_64 aarch64; do
+    for ARCH in x86_64 aarch64 riscv64; do
         ls "${REPO_ROOT}/wheels/"*${ABI}*${ARCH}*.whl >/dev/null || {
             echo "ERROR: Missing Linux wheel for ${ABI} (${ARCH})!"
             exit 1
